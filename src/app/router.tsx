@@ -1,24 +1,25 @@
+import { lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import { AppShell } from '@/components/layout/AppShell'
 import { PlaceholderPage } from '@/components/layout/PlaceholderPage'
 import { HomePage } from '@/features/home/pages/HomePage'
+
+// Route-level code splitting: the dossier pulls in Recharts, so keep it out of
+// the initial bundle.
+const DiscoverPage = lazy(() =>
+  import('@/features/discover/pages/DiscoverPage').then((m) => ({ default: m.DiscoverPage })),
+)
+const GameDossierPage = lazy(() =>
+  import('@/features/game/pages/GameDossierPage').then((m) => ({ default: m.GameDossierPage })),
+)
 
 export function AppRouter() {
   return (
     <Routes>
       <Route element={<AppShell />}>
         <Route index element={<HomePage />} />
-        <Route
-          path="discover"
-          element={
-            <PlaceholderPage
-              eyebrow="Case Intake"
-              title="Open a Case"
-              description="Search the catalog and file new cases."
-              code="CASE-INT"
-            />
-          }
-        />
+        <Route path="discover" element={<DiscoverPage />} />
+        <Route path="game/:id" element={<GameDossierPage />} />
         <Route
           path="deals"
           element={

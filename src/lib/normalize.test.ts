@@ -6,7 +6,6 @@ import type {
   CheapSharkStore,
 } from '@/types/cheapshark'
 import {
-  decodeDealId,
   normalizeAssetUrl,
   normalizeDeal,
   normalizeGameDetail,
@@ -40,20 +39,6 @@ describe('toBoolean', () => {
     expect(toBoolean('0')).toBe(false)
     expect(toBoolean(0)).toBe(false)
     expect(toBoolean(undefined)).toBe(false)
-  })
-})
-
-describe('decodeDealId', () => {
-  it('decodes a URL-encoded id exactly once', () => {
-    expect(decodeDealId('abc%3D')).toBe('abc=')
-  })
-
-  it('is idempotent on already-decoded input', () => {
-    expect(decodeDealId('abc=')).toBe('abc=')
-  })
-
-  it('returns the input unchanged on malformed sequences', () => {
-    expect(decodeDealId('%E0%A4%A')).toBe('%E0%A4%A')
   })
 })
 

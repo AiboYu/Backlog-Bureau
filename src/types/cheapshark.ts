@@ -113,7 +113,7 @@ export interface Deal {
   internalName: string
   title: string
   metacriticLink?: string
-  /** Raw (still URL-encoded) id — decode via `decodeDealId` before redirect. */
+  /** URL-encoded deal id — pass through as-is to the redirect endpoint. */
   dealID: string
   storeID: string
   gameID: string

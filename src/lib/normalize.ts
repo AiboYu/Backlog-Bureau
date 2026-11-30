@@ -29,15 +29,6 @@ export function toBoolean(value: string | number | undefined): boolean {
   return value === '1' || value === 1
 }
 
-/** Decode a URL-encoded deal id exactly once (avoids double-encoding). */
-export function decodeDealId(dealId: string): string {
-  try {
-    return decodeURIComponent(dealId)
-  } catch {
-    return dealId
-  }
-}
-
 /** Resolve a relative CheapShark asset path into an absolute URL. */
 export function normalizeAssetUrl(path: string | undefined): string {
   if (!path) return ''

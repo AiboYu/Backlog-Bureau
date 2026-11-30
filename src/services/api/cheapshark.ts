@@ -1,6 +1,5 @@
 import { site } from '@/config/site'
 import {
-  decodeDealId,
   normalizeDeal,
   normalizeGameDetail,
   normalizeSearchResult,
@@ -82,7 +81,13 @@ export async function getStores(): Promise<Store[]> {
   return raw.map(normalizeStore)
 }
 
-/** Build a purchase redirect URL from a raw (URL-encoded) deal id. */
+/**
+ * Build a purchase redirect URL from a deal id.
+ *
+ * CheapShark returns the `dealID` already URL-encoded; the redirect endpoint
+ * expects it passed through as-is (decoding first would corrupt base64 `+`/`/`
+ * characters in the query string).
+ */
 export function buildDealRedirectUrl(dealId: string): string {
-  return `${site.storeAssetBaseUrl.replace(/\/$/, '')}/redirect?dealID=${decodeDealId(dealId)}`
+  return `${site.storeAssetBaseUrl.replace(/\/$/, '')}/redirect?dealID=${dealId}`
 }

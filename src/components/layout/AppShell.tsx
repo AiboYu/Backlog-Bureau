@@ -1,9 +1,20 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Menu, X } from 'lucide-react'
 import { Outlet } from 'react-router'
 import { BureauLogo } from '@/components/bureau/BureauLogo'
 import { Sidebar, SidebarFooter, SidebarNav } from './Sidebar'
+
+/** Fallback shown while a lazy-loaded route is being fetched. */
+function RouteFallback() {
+  return (
+    <div className="space-y-3 py-4" aria-label="Loading page">
+      <div className="redacted h-6 w-1/3" />
+      <div className="redacted h-4 w-2/3" />
+      <div className="redacted h-4 w-1/2" />
+    </div>
+  )
+}
 
 export function AppShell() {
   const [open, setOpen] = useState(false)
@@ -80,7 +91,9 @@ export function AppShell() {
       {/* Main content */}
       <main id="main-content" tabIndex={-1} className="outline-none lg:pl-64">
         <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
-          <Outlet />
+          <Suspense fallback={<RouteFallback />}>
+            <Outlet />
+          </Suspense>
         </div>
       </main>
     </div>

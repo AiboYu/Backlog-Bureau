@@ -59,7 +59,15 @@ describe('getDeals', () => {
 })
 
 describe('buildDealRedirectUrl', () => {
-  it('decodes the deal id exactly once', () => {
-    expect(buildDealRedirectUrl('abc%3D')).toBe('https://www.cheapshark.com/redirect?dealID=abc=')
+  it('passes the URL-encoded deal id through as-is', () => {
+    expect(buildDealRedirectUrl('abc%3D')).toBe(
+      'https://www.cheapshark.com/redirect?dealID=abc%3D',
+    )
+  })
+
+  it('preserves base64 plus and slash characters', () => {
+    expect(buildDealRedirectUrl('nElHdz4mfGHOefEMRTpTnrjE5pvPoQzCxzW%2BG51Wd1s%3D')).toBe(
+      'https://www.cheapshark.com/redirect?dealID=nElHdz4mfGHOefEMRTpTnrjE5pvPoQzCxzW%2BG51Wd1s%3D',
+    )
   })
 })
