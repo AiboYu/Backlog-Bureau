@@ -44,8 +44,6 @@ each feature borrows the vocabulary of an investigative agency.
   score, and distance-to-low, with a weighted verdict.
 - **Intelligence Report** — an analytics dashboard aggregating your actual watchlist,
   budget, and live price data into KPIs, Recharts visualizations, and written insights.
-- **Personal price history** — each visit snapshots the cheapest price locally, building a
-  per-game time series (CheapShark has no historical endpoint).
 
 All data comes from the live [CheapShark](https://www.cheapshark.com/) API — no mock data,
 no backend, no auth.
