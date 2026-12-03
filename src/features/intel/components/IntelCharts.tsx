@@ -11,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { formatMoney } from '@/lib/format'
+import { formatMoney, truncateLabel } from '@/lib/format'
 import { dollarSavings, type IntelGame, type IntelReport } from '../lib/intel'
 
 const tooltipProps = {
@@ -38,7 +38,7 @@ function SavingsByCase({ games }: { games: IntelGame[] }) {
   const data = useMemo(
     () =>
       games
-        .map((g) => ({ name: g.title, savings: dollarSavings(g) }))
+        .map((g) => ({ name: truncateLabel(g.title), savings: dollarSavings(g) }))
         .filter((d) => d.savings > 0)
         .sort((a, b) => b.savings - a.savings),
     [games],

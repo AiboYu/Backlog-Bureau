@@ -7,6 +7,7 @@ import {
   formatMoney,
   formatPrice,
   formatSavings,
+  truncateLabel,
 } from './format'
 
 describe('formatPrice', () => {
@@ -42,6 +43,16 @@ describe('buildFileNumber', () => {
 describe('formatSavings', () => {
   it('rounds to a whole percentage', () => {
     expect(formatSavings(70.4)).toBe('70%')
+  })
+})
+
+describe('truncateLabel', () => {
+  it('leaves short labels intact', () => {
+    expect(truncateLabel('ELDEN RING', 22)).toBe('ELDEN RING')
+  })
+
+  it('truncates long labels with an ellipsis', () => {
+    expect(truncateLabel('Cyberpunk 2077: Phantom Liberty', 12)).toBe('Cyberpunk 2…')
   })
 })
 

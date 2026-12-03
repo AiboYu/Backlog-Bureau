@@ -23,7 +23,7 @@ export function StoreComparisonTable({ deals, storeName }: StoreComparisonTableP
           {sorted.length} tracked
         </span>
       </div>
-      <div className="overflow-x-auto">
+      <div className="relative overflow-x-auto">
         <table className="w-full min-w-[480px] text-left">
           <thead>
             <tr className="border-b border-border font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">

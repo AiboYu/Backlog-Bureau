@@ -159,7 +159,7 @@ export function BudgetPage() {
 
       <div className="mt-6 grid gap-6 lg:grid-cols-3">
         {/* Selection list */}
-        <div className="space-y-3 lg:col-span-2">
+        <div className="min-w-0 space-y-3 lg:col-span-2">
           {lines.map((line) => {
             const checked = budgetState.selectedGameIds.includes(line.item.gameID)
             return (
@@ -215,7 +215,7 @@ export function BudgetPage() {
         </div>
 
         {/* Summary */}
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <dl className="grid grid-cols-2 gap-4">
             <div className="rounded-md border border-border bg-card px-4 py-3">
               <dt className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">

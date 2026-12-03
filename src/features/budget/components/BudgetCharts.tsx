@@ -12,7 +12,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts'
-import { formatMoney, formatPrice } from '@/lib/format'
+import { formatMoney, formatPrice, truncateLabel } from '@/lib/format'
 
 export interface BudgetChartItem {
   gameID: string
@@ -30,7 +30,9 @@ interface BudgetChartsProps {
 function AllocationChart({ items, budget }: { items: BudgetChartItem[]; budget: number }) {
   const data = useMemo(
     () =>
-      [...items].sort((a, b) => b.price - a.price).map((i) => ({ name: i.title, price: i.price })),
+      [...items]
+        .sort((a, b) => b.price - a.price)
+        .map((i) => ({ name: truncateLabel(i.title), price: i.price })),
     [items],
   )
 

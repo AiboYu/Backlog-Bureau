@@ -25,6 +25,12 @@ export function formatSavings(value: number): string {
   return `${Math.round(value)}%`
 }
 
+/** Truncate a label to `max` characters with an ellipsis (for cramped chart axes). */
+export function truncateLabel(value: string, max = 22): string {
+  if (value.length <= max) return value
+  return `${value.slice(0, max - 1).trimEnd()}…`
+}
+
 /** Format a Unix timestamp (seconds) as a short date ("Mar 2025"); "—" when absent. */
 export function formatDate(unixSeconds: number | undefined): string {
   if (unixSeconds === undefined) return '—'

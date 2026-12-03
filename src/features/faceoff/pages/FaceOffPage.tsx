@@ -75,7 +75,7 @@ function GamePanel({ slot, game, stats, ratings }: GamePanelProps) {
       : undefined
 
   return (
-    <div className="rounded-md border border-border bg-card p-5">
+    <div className="min-w-0 rounded-md border border-border bg-card p-5">
       <div className="flex items-center justify-between gap-3">
         <FileNumber id={game.gameID} />
         <StampBadge status={slot === 'A' ? 'verified' : 'on-sale'} label={`Case ${slot}`} />
@@ -253,7 +253,7 @@ export function FaceOffPage() {
       />
 
       <div className="mt-8 grid gap-6 lg:grid-cols-2">
-        <div>
+        <div className="min-w-0">
           <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-primary">
             Case A
           </p>
@@ -265,7 +265,7 @@ export function FaceOffPage() {
             disabledGameId={gameB?.gameID}
           />
         </div>
-        <div>
+        <div className="min-w-0">
           <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.25em] text-secondary">
             Case B
           </p>
