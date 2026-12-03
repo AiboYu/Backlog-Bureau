@@ -4,6 +4,7 @@ import { Link } from 'react-router'
 import { formatMetacritic, formatPrice, formatSavings } from '@/lib/format'
 import { cn } from '@/lib/utils'
 import type { StampStatus } from '@/types/domain'
+import { EvidenceImage } from './EvidenceImage'
 import { FileNumber } from './FileNumber'
 import { StampBadge } from './StampBadge'
 
@@ -54,23 +55,8 @@ export function GameCard({ index = 0, className, ...props }: GameCardProps) {
           <StampBadge status={status} />
         </div>
 
-        <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-card">
-          {props.thumb ? (
-            <img
-              src={props.thumb}
-              alt={`${props.title} evidence`}
-              className="h-full w-full object-cover"
-            />
-          ) : (
-            <>
-              <div className="absolute inset-0 bg-gradient-to-br from-muted to-card" />
-              <div className="absolute inset-0 bg-grid-faint opacity-50" />
-              <div className="absolute inset-0 bg-scanlines" />
-              <span className="absolute inset-0 grid place-items-center font-display text-6xl font-bold text-foreground/10">
-                {props.title.charAt(0)}
-              </span>
-            </>
-          )}
+        <div className="relative aspect-[16/9] overflow-hidden border-b border-border">
+          <EvidenceImage src={props.thumb} title={props.title} />
           <span className="absolute left-2 top-2 bg-background/70 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
             Case Photo
           </span>

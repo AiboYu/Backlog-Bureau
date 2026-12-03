@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { ChartColumn, Search, WifiOff } from 'lucide-react'
 import { Link } from 'react-router'
 import { BureauButton } from '@/components/bureau/BureauButton'
+import { EvidenceImage } from '@/components/bureau/EvidenceImage'
 import { FileNumber } from '@/components/bureau/FileNumber'
 import { Redacted } from '@/components/bureau/Redacted'
 import { SectionHeading } from '@/components/bureau/SectionHeading'
@@ -124,19 +125,8 @@ function TopDiscounts({ games }: { games: IntelGame[] }) {
             <span className="w-6 shrink-0 text-right font-mono text-sm text-muted-foreground/60">
               {String(i + 1).padStart(2, '0')}
             </span>
-            <div className="relative h-12 w-20 shrink-0 overflow-hidden rounded-[3px] border border-border bg-muted">
-              {game.thumb ? (
-                <img
-                  src={game.thumb}
-                  alt=""
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                />
-              ) : (
-                <span className="absolute inset-0 grid place-items-center font-display text-lg font-bold text-foreground/10">
-                  {game.title.charAt(0)}
-                </span>
-              )}
+            <div className="h-12 w-20 shrink-0 overflow-hidden rounded-[3px] border border-border bg-muted">
+              <EvidenceImage src={game.thumb} title={game.title} initialClassName="text-lg" />
             </div>
             <div className="min-w-0 flex-1">
               <FileNumber id={game.gameID} />

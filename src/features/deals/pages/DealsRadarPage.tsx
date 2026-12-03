@@ -35,7 +35,6 @@ const SORT_OPTIONS: DealSort[] = [
   'Metacritic',
   'Reviews',
   'Title',
-  'Release Date',
   'Recent',
 ]
 

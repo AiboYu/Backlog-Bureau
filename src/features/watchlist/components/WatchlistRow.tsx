@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { ExternalLink, Trash2 } from 'lucide-react'
 import { Link } from 'react-router'
+import { EvidenceImage } from '@/components/bureau/EvidenceImage'
 import { FileNumber } from '@/components/bureau/FileNumber'
 import { StampBadge } from '@/components/bureau/StampBadge'
 import { formatPrice, formatSavings } from '@/lib/format'
@@ -52,17 +53,7 @@ export function WatchlistRow({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
         <div className="flex min-w-0 flex-1 items-center gap-4">
           <div className="relative h-14 w-24 shrink-0 overflow-hidden rounded-[3px] border border-border bg-muted">
-            {item.thumb ? (
-              <img
-                src={item.thumb}
-                alt={`${item.title} evidence`}
-                className="h-full w-full object-cover"
-              />
-            ) : (
-              <span className="absolute inset-0 grid place-items-center font-display text-xl font-bold text-foreground/10">
-                {item.title.charAt(0)}
-              </span>
-            )}
+            <EvidenceImage src={item.thumb} title={item.title} initialClassName="text-xl" />
           </div>
 
           <div className="min-w-0">

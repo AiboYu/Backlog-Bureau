@@ -121,13 +121,26 @@ interface ComparisonChartProps {
 }
 
 function ComparisonChart({ statsA, statsB, titleA, titleB }: ComparisonChartProps) {
-  const data = useMemo(
-    () => [
-      { metric: 'Current', a: statsA.currentPrice ?? 0, b: statsB.currentPrice ?? 0 },
-      { metric: 'Hist. low', a: statsA.historicalLow ?? 0, b: statsB.historicalLow ?? 0 },
-    ],
-    [statsA, statsB],
-  )
+  const data = useMemo(() => {
+    const rows: { metric: string; a: number; b: number }[] = []
+    if (statsA.currentPrice !== undefined && statsB.currentPrice !== undefined) {
+      rows.push({ metric: 'Current', a: statsA.currentPrice, b: statsB.currentPrice })
+    }
+    if (statsA.historicalLow !== undefined && statsB.historicalLow !== undefined) {
+      rows.push({ metric: 'Hist. low', a: statsA.historicalLow, b: statsB.historicalLow })
+    }
+    return rows
+  }, [statsA, statsB])
+
+  if (data.length === 0) {
+    return (
+      <div className="rounded-md border border-border bg-card p-6 text-center">
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+          No comparable price data on file
+        </p>
+      </div>
+    )
+  }
 
   return (
     <div
@@ -138,7 +151,7 @@ function ComparisonChart({ statsA, statsB, titleA, titleB }: ComparisonChartProp
       <div className="mb-4 flex items-baseline justify-between">
         <h3 className="font-display text-base font-semibold text-foreground">Price comparison</h3>
         <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-          Missing data shown as $0
+          Recorded prices only
         </span>
       </div>
       <div className="h-64 w-full">

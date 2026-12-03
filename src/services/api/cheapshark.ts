@@ -25,7 +25,6 @@ export type DealSort =
   | 'Price'
   | 'Metacritic'
   | 'Reviews'
-  | 'Release Date'
   | 'Recent'
 
 /**
@@ -36,6 +35,10 @@ export type DealSort =
  * so `desc=1` yields a true descending result; for the fields below the natural
  * order is descending, so `desc=1` yields an *ascending* result. Verified live:
  * `sortBy=Savings&desc=1` returns ~1% savings first while `desc=0` returns 100%.
+ *
+ * `Release Date` is deliberately absent: CheapShark ignores the `desc` flag for
+ * that field (both directions return identical rows), so it cannot be sorted
+ * both ways reliably.
  */
 const DESC_BY_DEFAULT: ReadonlySet<DealSort> = new Set([
   'Savings',
@@ -43,7 +46,6 @@ const DESC_BY_DEFAULT: ReadonlySet<DealSort> = new Set([
   'Deal Rating',
   'Reviews',
   'Recent',
-  'Release Date',
 ])
 
 /**

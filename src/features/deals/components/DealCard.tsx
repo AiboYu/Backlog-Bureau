@@ -1,6 +1,7 @@
 import { motion } from 'motion/react'
 import { ArrowUpRight, ExternalLink } from 'lucide-react'
 import { Link } from 'react-router'
+import { EvidenceImage } from '@/components/bureau/EvidenceImage'
 import { FileNumber } from '@/components/bureau/FileNumber'
 import { StampBadge } from '@/components/bureau/StampBadge'
 import { buildDealRedirectUrl } from '@/services/api/cheapshark'
@@ -48,18 +49,8 @@ export function DealCard({ deal, storeName, index = 0 }: DealCardProps) {
         <StampBadge status={badge.status} label={badge.label} />
       </div>
 
-      <div className="relative aspect-[16/9] overflow-hidden border-b border-border bg-card">
-        {deal.thumb ? (
-          <img
-            src={deal.thumb}
-            alt={`${deal.title} evidence`}
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <span className="absolute inset-0 grid place-items-center bg-gradient-to-br from-muted to-card font-display text-5xl font-bold text-foreground/10">
-            {deal.title.charAt(0)}
-          </span>
-        )}
+      <div className="relative aspect-[16/9] overflow-hidden border-b border-border">
+        <EvidenceImage src={deal.thumb} title={deal.title} initialClassName="text-5xl" />
         <span className="absolute left-2 top-2 bg-background/70 px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.2em] text-muted-foreground">
           {storeName}
         </span>
