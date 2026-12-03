@@ -49,7 +49,12 @@ function StatLine({ label, value, accent }: { label: string; value: string; acce
       <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
         {label}
       </dt>
-      <dd className={cn('font-mono text-sm font-semibold', accent ? 'text-primary' : 'text-foreground')}>
+      <dd
+        className={cn(
+          'font-mono text-sm font-semibold',
+          accent ? 'text-primary' : 'text-foreground',
+        )}
+      >
         {value}
       </dd>
     </div>
@@ -79,7 +84,11 @@ function GamePanel({ slot, game, stats, ratings }: GamePanelProps) {
       <div className="mt-4 flex items-center gap-4">
         <div className="h-16 w-24 shrink-0 overflow-hidden rounded-[3px] border border-border bg-muted">
           {game.thumb ? (
-            <img src={game.thumb} alt={`${game.title} evidence`} className="h-full w-full object-cover" />
+            <img
+              src={game.thumb}
+              alt={`${game.title} evidence`}
+              className="h-full w-full object-cover"
+            />
           ) : (
             <span className="grid h-full w-full place-items-center font-display text-2xl font-bold text-foreground/10">
               {game.title.charAt(0)}
@@ -98,9 +107,19 @@ function GamePanel({ slot, game, stats, ratings }: GamePanelProps) {
       </div>
 
       <dl className="mt-4">
-        <StatLine label="Current best" value={stats.currentPrice !== undefined ? formatPrice(stats.currentPrice) : '—'} accent />
-        <StatLine label="Historical low" value={stats.historicalLow !== undefined ? formatPrice(stats.historicalLow) : '—'} />
-        <StatLine label="Best savings" value={stats.savingsPercent !== undefined ? formatSavings(stats.savingsPercent) : '—'} />
+        <StatLine
+          label="Current best"
+          value={stats.currentPrice !== undefined ? formatPrice(stats.currentPrice) : '—'}
+          accent
+        />
+        <StatLine
+          label="Historical low"
+          value={stats.historicalLow !== undefined ? formatPrice(stats.historicalLow) : '—'}
+        />
+        <StatLine
+          label="Best savings"
+          value={stats.savingsPercent !== undefined ? formatSavings(stats.savingsPercent) : '—'}
+        />
         <StatLine label="Critic score" value={formatMetacritic(stats.metacriticScore)} />
         <StatLine label="Steam rating" value={ratings?.steamRatingText ?? '—'} />
         <StatLine label="Storefronts" value={String(stats.storeCount)} />
@@ -160,19 +179,30 @@ function ComparisonChart({ statsA, statsB, titleA, titleB }: ComparisonChartProp
             <CartesianGrid vertical={false} stroke="var(--border)" strokeDasharray="3 3" />
             <XAxis
               dataKey="metric"
-              tick={{ fill: 'var(--muted-foreground)', fontSize: 11, fontFamily: 'var(--font-mono)' }}
+              tick={{
+                fill: 'var(--muted-foreground)',
+                fontSize: 11,
+                fontFamily: 'var(--font-mono)',
+              }}
               axisLine={{ stroke: 'var(--border)' }}
               tickLine={false}
             />
             <YAxis
-              tick={{ fill: 'var(--muted-foreground)', fontSize: 11, fontFamily: 'var(--font-mono)' }}
+              tick={{
+                fill: 'var(--muted-foreground)',
+                fontSize: 11,
+                fontFamily: 'var(--font-mono)',
+              }}
               tickFormatter={(value: number) => `$${value}`}
               axisLine={false}
               tickLine={false}
             />
             <Tooltip
               cursor={{ fill: 'rgba(244,239,230,0.05)' }}
-              formatter={(value, name) => [formatPrice(Number(value)), name === 'a' ? titleA : titleB]}
+              formatter={(value, name) => [
+                formatPrice(Number(value)),
+                name === 'a' ? titleA : titleB,
+              ]}
               contentStyle={{
                 background: 'var(--popover)',
                 border: '1px solid var(--border)',
@@ -185,7 +215,11 @@ function ComparisonChart({ statsA, statsB, titleA, titleB }: ComparisonChartProp
             />
             <Legend
               formatter={(value) => (value === 'a' ? titleA : titleB)}
-              wrapperStyle={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--muted-foreground)' }}
+              wrapperStyle={{
+                fontFamily: 'var(--font-mono)',
+                fontSize: 12,
+                color: 'var(--muted-foreground)',
+              }}
             />
             <Bar dataKey="a" fill="var(--chart-1)" radius={[2, 2, 0, 0]} barSize={24} />
             <Bar dataKey="b" fill="var(--chart-4)" radius={[2, 2, 0, 0]} barSize={24} />
@@ -288,7 +322,12 @@ export function FaceOffPage() {
             <GamePanel slot="B" game={gameB} stats={statsB!} ratings={bRatings.data} />
           </div>
 
-          <ComparisonChart statsA={statsA!} statsB={statsB!} titleA={gameA.title} titleB={gameB.title} />
+          <ComparisonChart
+            statsA={statsA!}
+            statsB={statsB!}
+            titleA={gameA.title}
+            titleB={gameB.title}
+          />
 
           {/* Factual advantage ledger */}
           <div className="overflow-hidden rounded-md border border-border bg-card">
@@ -310,8 +349,14 @@ export function FaceOffPage() {
                 },
                 {
                   label: 'Deeper discount',
-                  a: statsA!.savingsPercent !== undefined ? formatSavings(statsA!.savingsPercent) : '—',
-                  b: statsB!.savingsPercent !== undefined ? formatSavings(statsB!.savingsPercent) : '—',
+                  a:
+                    statsA!.savingsPercent !== undefined
+                      ? formatSavings(statsA!.savingsPercent)
+                      : '—',
+                  b:
+                    statsB!.savingsPercent !== undefined
+                      ? formatSavings(statsB!.savingsPercent)
+                      : '—',
                   winner: result?.advantages.find((x) => x.key === 'savings')?.winner,
                 },
                 {

@@ -54,7 +54,11 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
   }
 
   if (!response.ok) {
-    throw new ApiError(`Request failed with status ${response.status}`, response.status, url.toString())
+    throw new ApiError(
+      `Request failed with status ${response.status}`,
+      response.status,
+      url.toString(),
+    )
   }
 
   return (await response.json()) as T

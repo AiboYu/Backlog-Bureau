@@ -85,9 +85,21 @@ describe('useGame', () => {
       'fetch',
       vi.fn().mockResolvedValue(
         jsonResponse({
-          info: { title: 'Cyberpunk 2077', steamAppID: '1091500', thumb: 'https://example.com/t.jpg' },
+          info: {
+            title: 'Cyberpunk 2077',
+            steamAppID: '1091500',
+            thumb: 'https://example.com/t.jpg',
+          },
           cheapestPriceEver: { price: '17.99', date: 1781701951 },
-          deals: [{ storeID: '1', dealID: 'x%3D', price: '59.99', retailPrice: '59.99', savings: '0.000000' }],
+          deals: [
+            {
+              storeID: '1',
+              dealID: 'x%3D',
+              price: '59.99',
+              retailPrice: '59.99',
+              savings: '0.000000',
+            },
+          ],
         }),
       ),
     )
@@ -119,6 +131,10 @@ describe('useStores', () => {
     )
     const { result } = renderHook(() => useStores(), { wrapper: createWrapper() })
     await waitFor(() => expect(result.current.isSuccess).toBe(true))
-    expect(result.current.data?.[0]).toMatchObject({ storeID: '1', storeName: 'Steam', isActive: true })
+    expect(result.current.data?.[0]).toMatchObject({
+      storeID: '1',
+      storeName: 'Steam',
+      isActive: true,
+    })
   })
 })

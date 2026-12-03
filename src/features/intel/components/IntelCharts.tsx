@@ -58,7 +58,11 @@ function SavingsByCase({ games }: { games: IntelGame[] }) {
       </div>
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} layout="vertical" margin={{ top: 4, right: 24, bottom: 4, left: 0 }}>
+          <BarChart
+            data={data}
+            layout="vertical"
+            margin={{ top: 4, right: 24, bottom: 4, left: 0 }}
+          >
             <CartesianGrid horizontal={false} stroke="var(--border)" strokeDasharray="3 3" />
             <XAxis
               type="number"
@@ -189,7 +193,10 @@ function BudgetDonut({ currentValue, budget }: { currentValue: number; budget: n
                 <Cell key={entry.name} fill={entry.fill} />
               ))}
             </Pie>
-            <Tooltip {...tooltipProps} formatter={(value) => [formatMoney(Number(value)), undefined]} />
+            <Tooltip
+              {...tooltipProps}
+              formatter={(value) => [formatMoney(Number(value)), undefined]}
+            />
           </PieChart>
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 grid place-items-center text-center">

@@ -58,11 +58,7 @@ export function DiscoverPage() {
     }))
   }, [searchMode, searchQuery.data, dealsQuery.data])
 
-  const status = activeQuery.isPending
-    ? 'loading'
-    : activeQuery.isError
-      ? 'error'
-      : 'success'
+  const status = activeQuery.isPending ? 'loading' : activeQuery.isError ? 'error' : 'success'
 
   return (
     <div>

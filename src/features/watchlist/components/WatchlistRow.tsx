@@ -89,7 +89,9 @@ export function WatchlistRow({
               Lowest
             </dt>
             <dd className="mt-1 font-mono text-sm font-semibold text-foreground">
-              {status === 'success' && historicalLow !== undefined ? formatPrice(historicalLow) : '—'}
+              {status === 'success' && historicalLow !== undefined
+                ? formatPrice(historicalLow)
+                : '—'}
             </dd>
           </div>
           <div>

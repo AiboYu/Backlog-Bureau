@@ -17,8 +17,20 @@ function stats(overrides: Partial<GameStats>): GameStats {
 describe('computeFaceOff', () => {
   it('awards each dimension to the strictly better side', () => {
     const result = computeFaceOff(
-      stats({ gameID: 'a', currentPrice: 10, savingsPercent: 70, metacriticScore: 90, historicalLow: 8 }),
-      stats({ gameID: 'b', currentPrice: 30, savingsPercent: 20, metacriticScore: 70, historicalLow: 25 }),
+      stats({
+        gameID: 'a',
+        currentPrice: 10,
+        savingsPercent: 70,
+        metacriticScore: 90,
+        historicalLow: 8,
+      }),
+      stats({
+        gameID: 'b',
+        currentPrice: 30,
+        savingsPercent: 20,
+        metacriticScore: 70,
+        historicalLow: 25,
+      }),
     )
     expect(result.advantages.map((a) => a.winner)).toEqual(['a', 'a', 'a', 'a'])
     expect(result.verdict).toBe('a')
@@ -36,8 +48,20 @@ describe('computeFaceOff', () => {
   it('declares a draw when both sides win the same number of dimensions', () => {
     // A wins price + critic; B wins savings + history.
     const result = computeFaceOff(
-      stats({ gameID: 'a', currentPrice: 10, historicalLow: 5, savingsPercent: 20, metacriticScore: 90 }),
-      stats({ gameID: 'b', currentPrice: 30, historicalLow: 28, savingsPercent: 40, metacriticScore: 70 }),
+      stats({
+        gameID: 'a',
+        currentPrice: 10,
+        historicalLow: 5,
+        savingsPercent: 20,
+        metacriticScore: 90,
+      }),
+      stats({
+        gameID: 'b',
+        currentPrice: 30,
+        historicalLow: 28,
+        savingsPercent: 40,
+        metacriticScore: 70,
+      }),
     )
     expect(result.verdict).toBe('draw')
   })

@@ -56,7 +56,8 @@ export function BudgetPage() {
         const detail = queries[i]?.data
         const prices = detail?.deals.map((d) => d.price) ?? []
         const best = prices.length > 0 ? Math.min(...prices) : undefined
-        const bestDeal = best !== undefined ? detail?.deals.find((d) => d.price === best) : undefined
+        const bestDeal =
+          best !== undefined ? detail?.deals.find((d) => d.price === best) : undefined
         const status = queries[i]?.isPending
           ? ('loading' as const)
           : queries[i]?.isError

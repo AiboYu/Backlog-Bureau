@@ -50,7 +50,8 @@ function stubApi() {
     'fetch',
     vi.fn(async (input: RequestInfo | URL) => {
       const url = String(input)
-      if (url.includes('/games') && url.includes('title=cyberpunk')) return jsonResponse([cyberpunkSearch])
+      if (url.includes('/games') && url.includes('title=cyberpunk'))
+        return jsonResponse([cyberpunkSearch])
       if (url.includes('/games') && url.includes('title=elden')) return jsonResponse([eldenSearch])
       if (url.includes('/games') && url.includes('id=202350')) return jsonResponse(cyberpunkDetail)
       if (url.includes('/games') && url.includes('id=236717')) return jsonResponse(eldenDetail)
@@ -124,9 +125,7 @@ describe('FaceOffPage', () => {
     expect(screen.getAllByRole('link', { name: /elden ring/i }).length).toBeGreaterThan(0)
 
     // A factual verdict appears (advantage or too-close).
-    await waitFor(() =>
-      expect(screen.getByText('Advantage')).toBeInTheDocument(),
-    )
+    await waitFor(() => expect(screen.getByText('Advantage')).toBeInTheDocument())
     // The advantage ledger compares real figures.
     expect(screen.getByRole('heading', { name: /advantage ledger/i })).toBeInTheDocument()
   })

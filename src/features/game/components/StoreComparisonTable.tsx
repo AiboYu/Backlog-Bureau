@@ -13,10 +13,7 @@ interface StoreComparisonTableProps {
 
 /** Per-store current prices with a deep-link to purchase each deal. */
 export function StoreComparisonTable({ deals, storeName }: StoreComparisonTableProps) {
-  const sorted = useMemo(
-    () => [...deals].sort((a, b) => a.price - b.price),
-    [deals],
-  )
+  const sorted = useMemo(() => [...deals].sort((a, b) => a.price - b.price), [deals])
 
   return (
     <div className="overflow-hidden rounded-md border border-border bg-card">
@@ -58,7 +55,10 @@ export function StoreComparisonTable({ deals, storeName }: StoreComparisonTableP
                   <td className="px-4 py-3">
                     <span className="flex items-center gap-2 text-sm text-foreground">
                       {isCheapest ? (
-                        <span className="inline-block h-1.5 w-1.5 rounded-full bg-primary" aria-hidden />
+                        <span
+                          className="inline-block h-1.5 w-1.5 rounded-full bg-primary"
+                          aria-hidden
+                        />
                       ) : (
                         <span className="inline-block h-1.5 w-1.5" aria-hidden />
                       )}

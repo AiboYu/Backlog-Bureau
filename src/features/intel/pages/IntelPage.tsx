@@ -260,7 +260,9 @@ export function IntelPage() {
             />
             <Stat
               label="Avg. discount"
-              value={report.averageSavingsPercent > 0 ? formatSavings(report.averageSavingsPercent) : '—'}
+              value={
+                report.averageSavingsPercent > 0 ? formatSavings(report.averageSavingsPercent) : '—'
+              }
               hint="tracked only"
             />
           </dl>

@@ -54,7 +54,11 @@ describe('computeIntelReport', () => {
       { gameID: '3', title: 'C', addedAt: 3 },
     ]
     // A: $5 <= $8 target → met. B: $30 > $25 → pending.
-    const report = computeIntelReport(items, [detail(5, 10, 50), detail(30, 40, 25), detail(7, 7, 0)])
+    const report = computeIntelReport(items, [
+      detail(5, 10, 50),
+      detail(30, 40, 25),
+      detail(7, 7, 0),
+    ])
     expect(report.targetsSet).toBe(2)
     expect(report.targetsMet).toBe(1)
     expect(report.targetsPending).toBe(1)

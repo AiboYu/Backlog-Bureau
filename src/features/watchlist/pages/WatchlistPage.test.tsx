@@ -32,7 +32,9 @@ const item: WatchlistItem = {
 const detailPayload = {
   info: { title: 'Cyberpunk 2077', thumb: 'https://example.com/t.jpg' },
   cheapestPriceEver: { price: '7.99', date: 1742040000 },
-  deals: [{ storeID: '1', dealID: 'd1%3D', price: '9.99', retailPrice: '39.99', savings: '75.000000' }],
+  deals: [
+    { storeID: '1', dealID: 'd1%3D', price: '9.99', retailPrice: '39.99', savings: '75.000000' },
+  ],
 }
 
 function stubGameDetail() {
@@ -69,10 +71,7 @@ describe('WatchlistPage', () => {
   })
 
   it('flags a target that has not been met yet', async () => {
-    window.localStorage.setItem(
-      STORAGE_KEY,
-      JSON.stringify([{ ...item, targetPrice: 5 }]),
-    )
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify([{ ...item, targetPrice: 5 }]))
     stubGameDetail()
     renderPage()
 

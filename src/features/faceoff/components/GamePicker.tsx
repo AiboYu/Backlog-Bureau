@@ -16,7 +16,13 @@ interface GamePickerProps {
 }
 
 /** Search-and-select control for a face-off slot. */
-export function GamePicker({ label, selected, onSelect, onClear, disabledGameId }: GamePickerProps) {
+export function GamePicker({
+  label,
+  selected,
+  onSelect,
+  onClear,
+  disabledGameId,
+}: GamePickerProps) {
   const [query, setQuery] = useState('')
   const debouncedQuery = useDebouncedValue(query, 350).trim()
   const searchQuery = useGameSearch(debouncedQuery)
@@ -102,11 +108,7 @@ export function GamePicker({ label, selected, onSelect, onClear, disabledGameId 
                   >
                     <div className="h-9 w-14 shrink-0 overflow-hidden rounded-[2px] border border-border bg-muted">
                       {r.thumb ? (
-                        <img
-                          src={r.thumb}
-                          alt=""
-                          className="h-full w-full object-cover"
-                        />
+                        <img src={r.thumb} alt="" className="h-full w-full object-cover" />
                       ) : (
                         <span className="grid h-full w-full place-items-center font-display text-sm font-bold text-foreground/10">
                           {r.title.charAt(0)}

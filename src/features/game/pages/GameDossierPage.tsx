@@ -72,7 +72,8 @@ export function GameDossierPage() {
   )
 
   if (gameQuery.isPending) return <DossierSkeleton />
-  if (gameQuery.isError || !gameQuery.data) return <DossierError onRetry={() => gameQuery.refetch()} />
+  if (gameQuery.isError || !gameQuery.data)
+    return <DossierError onRetry={() => gameQuery.refetch()} />
 
   const detail = gameQuery.data
   const ratings = ratingsQuery.data ?? {}
@@ -81,7 +82,8 @@ export function GameDossierPage() {
   const prices = deals.map((d) => d.price)
   const currentBest = prices.length > 0 ? Math.min(...prices) : undefined
   const bestSavings = deals.reduce((max, d) => Math.max(max, d.savingsPercent), 0)
-  const bestDeal = currentBest !== undefined ? deals.find((d) => d.price === currentBest) : undefined
+  const bestDeal =
+    currentBest !== undefined ? deals.find((d) => d.price === currentBest) : undefined
   const onSale = bestSavings > 0
   const historicalLow = detail.cheapestPriceEver.price
 

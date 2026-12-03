@@ -35,12 +35,7 @@ export function SurveillanceControl({ gameID, title, thumb, className }: Surveil
   }
 
   return (
-    <div
-      className={cn(
-        'rounded-md border border-primary/30 bg-primary/5 p-4',
-        className,
-      )}
-    >
+    <div className={cn('rounded-md border border-primary/30 bg-primary/5 p-4', className)}>
       <div className="flex items-center justify-between gap-3">
         <StampBadge status="surveillance" label="Under surveillance" />
         <button

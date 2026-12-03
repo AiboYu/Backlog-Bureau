@@ -30,9 +30,7 @@ interface BudgetChartsProps {
 function AllocationChart({ items, budget }: { items: BudgetChartItem[]; budget: number }) {
   const data = useMemo(
     () =>
-      [...items]
-        .sort((a, b) => b.price - a.price)
-        .map((i) => ({ name: i.title, price: i.price })),
+      [...items].sort((a, b) => b.price - a.price).map((i) => ({ name: i.title, price: i.price })),
     [items],
   )
 
@@ -50,12 +48,20 @@ function AllocationChart({ items, budget }: { items: BudgetChartItem[]; budget: 
       </div>
       <div className="h-64 w-full">
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data} layout="vertical" margin={{ top: 4, right: 16, bottom: 4, left: 0 }}>
+          <BarChart
+            data={data}
+            layout="vertical"
+            margin={{ top: 4, right: 16, bottom: 4, left: 0 }}
+          >
             <CartesianGrid horizontal={false} stroke="var(--border)" strokeDasharray="3 3" />
             <XAxis
               type="number"
               dataKey="price"
-              tick={{ fill: 'var(--muted-foreground)', fontSize: 11, fontFamily: 'var(--font-mono)' }}
+              tick={{
+                fill: 'var(--muted-foreground)',
+                fontSize: 11,
+                fontFamily: 'var(--font-mono)',
+              }}
               tickFormatter={(value: number) => `$${value}`}
               axisLine={{ stroke: 'var(--border)' }}
               tickLine={false}
@@ -96,10 +102,7 @@ function AllocationChart({ items, budget }: { items: BudgetChartItem[]; budget: 
             ) : null}
             <Bar dataKey="price" radius={[0, 2, 2, 0]} barSize={18}>
               {data.map((entry, i) => (
-                <Cell
-                  key={i}
-                  fill={entry.price <= budget ? 'var(--chart-1)' : 'var(--chart-3)'}
-                />
+                <Cell key={i} fill={entry.price <= budget ? 'var(--chart-1)' : 'var(--chart-3)'} />
               ))}
             </Bar>
           </BarChart>

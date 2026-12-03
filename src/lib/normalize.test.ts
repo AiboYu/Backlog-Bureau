@@ -92,7 +92,11 @@ describe('normalizeDeal', () => {
   })
 
   it('leaves optional numeric fields undefined when absent', () => {
-    const deal = normalizeDeal({ ...raw, metacriticScore: undefined, steamRatingPercent: undefined })
+    const deal = normalizeDeal({
+      ...raw,
+      metacriticScore: undefined,
+      steamRatingPercent: undefined,
+    })
     expect(deal.metacriticScore).toBeUndefined()
     expect(deal.steamRatingPercent).toBeUndefined()
   })
@@ -145,9 +149,15 @@ describe('normalizeStore', () => {
 describe('normalizeGameDetail', () => {
   it('parses cheapest price and per-store deals', () => {
     const raw: CheapSharkGameDetail = {
-      info: { title: 'Cyberpunk 2077', steamAppID: '1091500', thumb: 'https://cdn.example.com/t.jpg' },
+      info: {
+        title: 'Cyberpunk 2077',
+        steamAppID: '1091500',
+        thumb: 'https://cdn.example.com/t.jpg',
+      },
       cheapestPriceEver: { price: '17.99', date: 1781701951 },
-      deals: [{ storeID: '1', dealID: 'x%3D', price: '59.99', retailPrice: '59.99', savings: '0.000000' }],
+      deals: [
+        { storeID: '1', dealID: 'x%3D', price: '59.99', retailPrice: '59.99', savings: '0.000000' },
+      ],
     }
     const detail = normalizeGameDetail(raw)
     expect(detail.info.title).toBe('Cyberpunk 2077')

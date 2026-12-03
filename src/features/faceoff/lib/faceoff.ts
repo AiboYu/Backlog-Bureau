@@ -42,12 +42,13 @@ function compareNumeric(
   lowerBetter: boolean,
 ): AdvantageWinner {
   if (a === undefined || b === undefined || a === b) return 'tie'
-  return lowerBetter ? (a < b ? 'a' : 'b') : (a > b ? 'a' : 'b')
+  return lowerBetter ? (a < b ? 'a' : 'b') : a > b ? 'a' : 'b'
 }
 
 /** Distance to historical low (how much a game is above its floor). */
 function historyDistance(game: GameStats): number | undefined {
-  const low = game.historicalLow !== undefined && game.historicalLow > 0 ? game.historicalLow : undefined
+  const low =
+    game.historicalLow !== undefined && game.historicalLow > 0 ? game.historicalLow : undefined
   if (game.currentPrice === undefined || low === undefined) return undefined
   return game.currentPrice - low
 }

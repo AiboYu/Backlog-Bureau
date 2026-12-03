@@ -17,7 +17,12 @@ function renderPage() {
 
 const storesPayload = [
   { storeID: '1', storeName: 'Steam', isActive: 1, images: { banner: '', logo: '', icon: '' } },
-  { storeID: '2', storeName: 'GamersGate', isActive: 1, images: { banner: '', logo: '', icon: '' } },
+  {
+    storeID: '2',
+    storeName: 'GamersGate',
+    isActive: 1,
+    images: { banner: '', logo: '', icon: '' },
+  },
 ]
 
 const dealsPayload = [
@@ -121,9 +126,8 @@ describe('DiscoverPage', () => {
     const input = screen.getByRole('textbox', { name: /search the catalog/i })
     fireEvent.change(input, { target: { value: 'zzzz-no-such-game' } })
 
-    await waitFor(
-      () => expect(screen.getByText(/no cases match/i)).toBeInTheDocument(),
-      { timeout: 3000 },
-    )
+    await waitFor(() => expect(screen.getByText(/no cases match/i)).toBeInTheDocument(), {
+      timeout: 3000,
+    })
   })
 })

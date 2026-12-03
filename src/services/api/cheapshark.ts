@@ -19,13 +19,7 @@ import { request } from './client'
 
 /** Sort options accepted by `GET /deals` (`sortBy`). */
 export type DealSort =
-  | 'Deal Rating'
-  | 'Title'
-  | 'Savings'
-  | 'Price'
-  | 'Metacritic'
-  | 'Reviews'
-  | 'Recent'
+  'Deal Rating' | 'Title' | 'Savings' | 'Price' | 'Metacritic' | 'Reviews' | 'Recent'
 
 /**
  * Sort fields whose natural (default) CheapShark order is already descending.
@@ -102,7 +96,8 @@ export async function getDeals(params: DealParams = {}): Promise<Deal[]> {
   }
   if (params.onSale !== undefined) query.onSale = params.onSale ? 1 : 0
   if (params.desc !== undefined) {
-    query.desc = params.sortBy !== undefined ? sortDescFlag(params.sortBy, params.desc) : params.desc ? 1 : 0
+    query.desc =
+      params.sortBy !== undefined ? sortDescFlag(params.sortBy, params.desc) : params.desc ? 1 : 0
   }
 
   const raw = await request<CheapSharkDeal[]>('/deals', { params: query })

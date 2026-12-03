@@ -31,9 +31,7 @@ export function WatchlistProvider({ children }: { children: ReactNode }) {
 
   const setTargetPrice = useCallback(
     (gameId: string, targetPrice: number | undefined) => {
-      setItems((prev) =>
-        prev.map((i) => (i.gameID === gameId ? { ...i, targetPrice } : i)),
-      )
+      setItems((prev) => prev.map((i) => (i.gameID === gameId ? { ...i, targetPrice } : i)))
     },
     [setItems],
   )

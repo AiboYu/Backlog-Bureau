@@ -174,7 +174,9 @@ export function buildInsights(report: IntelReport, budget: number): string[] {
   }
 
   if (report.targetsSet > 0) {
-    insights.push(`${report.targetsMet} of ${report.targetsSet} price ${plural(report.targetsSet, 'target')} met.`)
+    insights.push(
+      `${report.targetsMet} of ${report.targetsSet} price ${plural(report.targetsSet, 'target')} met.`,
+    )
     if (report.targetsPending > 0) {
       insights.push(
         `${report.targetsPending} ${plural(report.targetsPending, 'target')} still ${report.targetsPending === 1 ? 'waits' : 'wait'} for a deeper cut.`,

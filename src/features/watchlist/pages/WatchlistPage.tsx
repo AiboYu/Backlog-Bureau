@@ -18,8 +18,8 @@ function EmptySurveillance() {
         No cases under surveillance
       </h2>
       <p className="mt-2 max-w-sm text-sm text-muted-foreground">
-        File a game to track its price, set a target, and the bureau will flag it when the
-        discount arrives.
+        File a game to track its price, set a target, and the bureau will flag it when the discount
+        arrives.
       </p>
       <Link
         to="/discover"
@@ -106,11 +106,7 @@ export function WatchlistPage() {
       <ul className="mt-6 space-y-4">
         {items.map((item, i) => {
           const query = queries[i]
-          const status = query.isPending
-            ? 'loading'
-            : query.isError
-              ? 'error'
-              : 'success'
+          const status = query.isPending ? 'loading' : query.isError ? 'error' : 'success'
           return (
             <WatchlistRow
               key={item.gameID}

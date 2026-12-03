@@ -68,7 +68,9 @@ function FieldLabel({ htmlFor, children }: { htmlFor: string; children: ReactNod
 
 /** Search + (when browsing) filter/sort controls for "Open a Case". */
 export function DiscoverFilters({ value, onChange, stores, browseMode }: DiscoverFiltersProps) {
-  const activeStores = stores.filter((s) => s.isActive).sort((a, b) => a.storeName.localeCompare(b.storeName))
+  const activeStores = stores
+    .filter((s) => s.isActive)
+    .sort((a, b) => a.storeName.localeCompare(b.storeName))
 
   return (
     <div className="mt-8 space-y-5">

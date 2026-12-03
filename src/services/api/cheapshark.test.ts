@@ -90,9 +90,7 @@ describe('sortDescFlag', () => {
 
 describe('buildDealRedirectUrl', () => {
   it('passes the URL-encoded deal id through as-is', () => {
-    expect(buildDealRedirectUrl('abc%3D')).toBe(
-      'https://www.cheapshark.com/redirect?dealID=abc%3D',
-    )
+    expect(buildDealRedirectUrl('abc%3D')).toBe('https://www.cheapshark.com/redirect?dealID=abc%3D')
   })
 
   it('preserves base64 plus and slash characters', () => {

@@ -22,7 +22,12 @@ function renderPage() {
 
 const storesPayload = [
   { storeID: '1', storeName: 'Steam', isActive: 1, images: { banner: '', logo: '', icon: '' } },
-  { storeID: '2', storeName: 'GamersGate', isActive: 1, images: { banner: '', logo: '', icon: '' } },
+  {
+    storeID: '2',
+    storeName: 'GamersGate',
+    isActive: 1,
+    images: { banner: '', logo: '', icon: '' },
+  },
 ]
 
 const gameDetailPayload = {

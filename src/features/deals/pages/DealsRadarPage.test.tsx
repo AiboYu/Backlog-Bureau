@@ -106,8 +106,6 @@ describe('DealsRadarPage', () => {
     )
     renderPage()
 
-    await waitFor(() =>
-      expect(screen.getByText(/no deals on the radar/i)).toBeInTheDocument(),
-    )
+    await waitFor(() => expect(screen.getByText(/no deals on the radar/i)).toBeInTheDocument())
   })
 })

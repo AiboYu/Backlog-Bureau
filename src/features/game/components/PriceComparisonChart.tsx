@@ -67,7 +67,11 @@ export function PriceComparisonChart({
             <XAxis
               type="number"
               dataKey="price"
-              tick={{ fill: 'var(--muted-foreground)', fontSize: 11, fontFamily: 'var(--font-mono)' }}
+              tick={{
+                fill: 'var(--muted-foreground)',
+                fontSize: 11,
+                fontFamily: 'var(--font-mono)',
+              }}
               tickFormatter={(value: number) => `$${value}`}
               axisLine={{ stroke: 'var(--border)' }}
               tickLine={false}
