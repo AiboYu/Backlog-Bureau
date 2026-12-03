@@ -1,7 +1,6 @@
 import { lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import { AppShell } from '@/components/layout/AppShell'
-import { PlaceholderPage } from '@/components/layout/PlaceholderPage'
 import { HomePage } from '@/features/home/pages/HomePage'
 
 // Route-level code splitting: the dossier pulls in Recharts, so keep it out of
@@ -24,6 +23,9 @@ const BudgetPage = lazy(() =>
 const FaceOffPage = lazy(() =>
   import('@/features/faceoff/pages/FaceOffPage').then((m) => ({ default: m.FaceOffPage })),
 )
+const IntelPage = lazy(() =>
+  import('@/features/intel/pages/IntelPage').then((m) => ({ default: m.IntelPage })),
+)
 
 export function AppRouter() {
   return (
@@ -36,17 +38,7 @@ export function AppRouter() {
         <Route path="watchlist" element={<WatchlistPage />} />
         <Route path="budget" element={<BudgetPage />} />
         <Route path="faceoff" element={<FaceOffPage />} />
-        <Route
-          path="intel"
-          element={
-            <PlaceholderPage
-              eyebrow="Analysis"
-              title="Intelligence Report"
-              description="Aggregate findings from your investigations."
-              code="INTEL"
-            />
-          }
-        />
+        <Route path="intel" element={<IntelPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
