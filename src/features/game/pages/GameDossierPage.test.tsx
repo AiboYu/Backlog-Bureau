@@ -3,16 +3,19 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { MemoryRouter, Route, Routes } from 'react-router'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { createQueryClient, jsonResponse } from '@/test/utils'
+import { WatchlistProvider } from '@/features/watchlist/WatchlistProvider'
 import { GameDossierPage } from './GameDossierPage'
 
 function renderPage() {
   return render(
     <QueryClientProvider client={createQueryClient()}>
-      <MemoryRouter initialEntries={['/game/202350']}>
-        <Routes>
-          <Route path="/game/:id" element={<GameDossierPage />} />
-        </Routes>
-      </MemoryRouter>
+      <WatchlistProvider>
+        <MemoryRouter initialEntries={['/game/202350']}>
+          <Routes>
+            <Route path="/game/:id" element={<GameDossierPage />} />
+          </Routes>
+        </MemoryRouter>
+      </WatchlistProvider>
     </QueryClientProvider>,
   )
 }

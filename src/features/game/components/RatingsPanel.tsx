@@ -1,5 +1,5 @@
 import { formatCount, formatMetacritic } from '@/lib/format'
-import type { GameRatings } from '../hooks/useGameRatings'
+import type { GameRatings } from '@/hooks/queries/useGameRatings'
 
 interface RatingsPanelProps {
   ratings: GameRatings

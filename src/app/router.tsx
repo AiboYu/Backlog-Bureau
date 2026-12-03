@@ -12,6 +12,18 @@ const DiscoverPage = lazy(() =>
 const GameDossierPage = lazy(() =>
   import('@/features/game/pages/GameDossierPage').then((m) => ({ default: m.GameDossierPage })),
 )
+const DealsRadarPage = lazy(() =>
+  import('@/features/deals/pages/DealsRadarPage').then((m) => ({ default: m.DealsRadarPage })),
+)
+const WatchlistPage = lazy(() =>
+  import('@/features/watchlist/pages/WatchlistPage').then((m) => ({ default: m.WatchlistPage })),
+)
+const BudgetPage = lazy(() =>
+  import('@/features/budget/pages/BudgetPage').then((m) => ({ default: m.BudgetPage })),
+)
+const FaceOffPage = lazy(() =>
+  import('@/features/faceoff/pages/FaceOffPage').then((m) => ({ default: m.FaceOffPage })),
+)
 
 export function AppRouter() {
   return (
@@ -20,50 +32,10 @@ export function AppRouter() {
         <Route index element={<HomePage />} />
         <Route path="discover" element={<DiscoverPage />} />
         <Route path="game/:id" element={<GameDossierPage />} />
-        <Route
-          path="deals"
-          element={
-            <PlaceholderPage
-              eyebrow="Live Surveillance"
-              title="Deals Radar"
-              description="Track active discounts across every storefront."
-              code="RADAR"
-            />
-          }
-        />
-        <Route
-          path="watchlist"
-          element={
-            <PlaceholderPage
-              eyebrow="Ongoing Surveillance"
-              title="Surveillance List"
-              description="Your tracked cases and price targets."
-              code="WATCH"
-            />
-          }
-        />
-        <Route
-          path="budget"
-          element={
-            <PlaceholderPage
-              eyebrow="Field Operations"
-              title="Field Budget"
-              description="Plan purchases within a budget."
-              code="BUDGET"
-            />
-          }
-        />
-        <Route
-          path="faceoff"
-          element={
-            <PlaceholderPage
-              eyebrow="Comparative Analysis"
-              title="Game Face-Off"
-              description="Pit two cases against each other."
-              code="VS"
-            />
-          }
-        />
+        <Route path="deals" element={<DealsRadarPage />} />
+        <Route path="watchlist" element={<WatchlistPage />} />
+        <Route path="budget" element={<BudgetPage />} />
+        <Route path="faceoff" element={<FaceOffPage />} />
         <Route
           path="intel"
           element={

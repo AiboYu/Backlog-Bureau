@@ -28,6 +28,36 @@ export type DealSort =
   | 'Release Date'
   | 'Recent'
 
+/**
+ * Sort fields whose natural (default) CheapShark order is already descending.
+ *
+ * CheapShark's `desc` flag is not a uniform "descending = 1". It reverses each
+ * field's *natural* order: for `Price`/`Title` that natural order is ascending,
+ * so `desc=1` yields a true descending result; for the fields below the natural
+ * order is descending, so `desc=1` yields an *ascending* result. Verified live:
+ * `sortBy=Savings&desc=1` returns ~1% savings first while `desc=0` returns 100%.
+ */
+const DESC_BY_DEFAULT: ReadonlySet<DealSort> = new Set([
+  'Savings',
+  'Metacritic',
+  'Deal Rating',
+  'Reviews',
+  'Recent',
+  'Release Date',
+])
+
+/**
+ * Translate a caller's "descending?" intent into CheapShark's `desc` flag.
+ *
+ * `descending = true` always means "highest / most recent first" to callers.
+ * Most fields honor `desc` at face value; the natural-descending fields above
+ * are inverted so that intent is preserved.
+ */
+export function sortDescFlag(sortBy: DealSort, descending: boolean): 0 | 1 {
+  const flag = descending ? 1 : 0
+  return (DESC_BY_DEFAULT.has(sortBy) ? flag ^ 1 : flag) as 0 | 1
+}
+
 /** Filters accepted by `GET /deals`. */
 export interface DealParams {
   storeID?: string
@@ -69,7 +99,9 @@ export async function getDeals(params: DealParams = {}): Promise<Deal[]> {
     sortBy: params.sortBy,
   }
   if (params.onSale !== undefined) query.onSale = params.onSale ? 1 : 0
-  if (params.desc !== undefined) query.desc = params.desc ? 1 : 0
+  if (params.desc !== undefined) {
+    query.desc = params.sortBy !== undefined ? sortDescFlag(params.sortBy, params.desc) : params.desc ? 1 : 0
+  }
 
   const raw = await request<CheapSharkDeal[]>('/deals', { params: query })
   return raw.map(normalizeDeal)

@@ -1,7 +1,18 @@
-/** Format a numeric price as a compact USD string ("Free" when zero). */
+/** Format a monetary amount as USD, always as currency (zero → "$0.00"). */
+export function formatMoney(value: number): string {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
+}
+
+/**
+ * Format a game price, rendering zero as "Free".
+ *
+ * Use this for genuinely free games (a $0 sale price); for *calculated* sums
+ * and balances (remaining budget, savings, distances) use {@link formatMoney}
+ * so a zero still reads as "$0.00".
+ */
 export function formatPrice(value: number): string {
   if (value <= 0) return 'Free'
-  return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value)
+  return formatMoney(value)
 }
 
 /** Build a bureau case-file number from a raw identifier. */

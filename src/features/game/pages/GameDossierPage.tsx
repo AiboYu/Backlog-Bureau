@@ -5,14 +5,14 @@ import { BureauButton } from '@/components/bureau/BureauButton'
 import { FileNumber } from '@/components/bureau/FileNumber'
 import { Redacted } from '@/components/bureau/Redacted'
 import { StampBadge } from '@/components/bureau/StampBadge'
-import { useGame, useStores } from '@/hooks/queries'
+import { useGame, useGameRatings, useStores } from '@/hooks/queries'
 import { buildDealRedirectUrl } from '@/services/api/cheapshark'
 import { formatDate, formatMetacritic, formatPrice, formatSavings } from '@/lib/format'
-import { useGameRatings } from '../hooks/useGameRatings'
 import { PriceComparisonChart } from '../components/PriceComparisonChart'
 import { RatingsPanel } from '../components/RatingsPanel'
 import { StatCard } from '../components/StatCard'
 import { StoreComparisonTable } from '../components/StoreComparisonTable'
+import { SurveillanceControl } from '@/features/watchlist/components/SurveillanceControl'
 
 function DossierSkeleton() {
   return (
@@ -154,7 +154,12 @@ export function GameDossierPage() {
           <PriceComparisonChart deals={deals} storeName={storeName} cheapestEver={historicalLow} />
           <StoreComparisonTable deals={deals} storeName={storeName} />
         </div>
-        <div>
+        <div className="space-y-6">
+          <SurveillanceControl
+            gameID={id ?? ''}
+            title={detail.info.title}
+            thumb={detail.info.thumb}
+          />
           <RatingsPanel ratings={ratings} />
         </div>
       </div>

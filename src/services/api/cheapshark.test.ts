@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { jsonResponse } from '@/test/utils'
-import { buildDealRedirectUrl, getDeals, searchGames } from './cheapshark'
+import { buildDealRedirectUrl, getDeals, searchGames, sortDescFlag } from './cheapshark'
 
 afterEach(() => {
   vi.unstubAllGlobals()
@@ -49,12 +49,42 @@ describe('getDeals', () => {
       ]),
     )
     vi.stubGlobal('fetch', fetchMock)
-    const deals = await getDeals({ onSale: true, upperPrice: 20, sortBy: 'Deal Rating', desc: true })
+    // `Price` honors `desc` at face value, so descending=true → desc=1.
+    const deals = await getDeals({ onSale: true, upperPrice: 20, sortBy: 'Price', desc: true })
     const url = fetchMock.mock.calls[0][0] as string
     expect(url).toContain('onSale=1')
     expect(url).toContain('desc=1')
     expect(url).toContain('upperPrice=20')
     expect(deals[0]).toMatchObject({ salePrice: 9.99, isOnSale: true, savingsPercent: 50 })
+  })
+
+  it('inverts the desc flag for natural-descending fields', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(jsonResponse([]))
+    vi.stubGlobal('fetch', fetchMock)
+    // Savings is naturally descending, so "descending" intent maps to desc=0.
+    await getDeals({ sortBy: 'Savings', desc: true })
+    const url = fetchMock.mock.calls[0][0] as string
+    expect(url).toContain('sortBy=Savings')
+    expect(url).toContain('desc=0')
+  })
+})
+
+describe('sortDescFlag', () => {
+  it('honors descending at face value for Price and Title', () => {
+    expect(sortDescFlag('Price', true)).toBe(1)
+    expect(sortDescFlag('Price', false)).toBe(0)
+    expect(sortDescFlag('Title', true)).toBe(1)
+    expect(sortDescFlag('Title', false)).toBe(0)
+  })
+
+  it('inverts descending for natural-descending fields', () => {
+    expect(sortDescFlag('Savings', true)).toBe(0)
+    expect(sortDescFlag('Savings', false)).toBe(1)
+    expect(sortDescFlag('Metacritic', true)).toBe(0)
+    expect(sortDescFlag('Metacritic', false)).toBe(1)
+    expect(sortDescFlag('Deal Rating', true)).toBe(0)
+    expect(sortDescFlag('Reviews', true)).toBe(0)
+    expect(sortDescFlag('Recent', true)).toBe(0)
   })
 })
 

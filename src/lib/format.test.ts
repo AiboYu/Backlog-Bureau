@@ -4,6 +4,7 @@ import {
   formatCount,
   formatDate,
   formatMetacritic,
+  formatMoney,
   formatPrice,
   formatSavings,
 } from './format'
@@ -15,6 +16,20 @@ describe('formatPrice', () => {
 
   it('returns "Free" for zero', () => {
     expect(formatPrice(0)).toBe('Free')
+  })
+})
+
+describe('formatMoney', () => {
+  it('renders zero as $0.00, never "Free"', () => {
+    expect(formatMoney(0)).toBe('$0.00')
+  })
+
+  it('renders positive amounts as currency', () => {
+    expect(formatMoney(17.99)).toBe('$17.99')
+  })
+
+  it('renders negative amounts with a minus sign', () => {
+    expect(formatMoney(-5)).toBe('-$5.00')
   })
 })
 
